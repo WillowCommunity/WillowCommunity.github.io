@@ -34,6 +34,22 @@ a{color:#FFFFFF}a:hover{color:#CCCCCC}
 .gs-shot{filter:grayscale(1);transition:filter .6s}
 .gs-shot:hover{filter:grayscale(0)}
 .in-scene{filter:grayscale(1) contrast(1.12)}
+.snow{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:6}
+.flake{position:absolute;top:-12px;border-radius:50%;background:#FFFFFF;animation-timing-function:linear;animation-iteration-count:infinite;will-change:transform}
+@keyframes wfallL{0%{transform:translate3d(0,-20px,0)}100%{transform:translate3d(-60px,1400px,0)}}
+@keyframes wfallR{0%{transform:translate3d(0,-20px,0)}100%{transform:translate3d(60px,1400px,0)}}
+@media (prefers-reduced-motion: reduce){.snow{display:none}}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.bk{scroll-margin-top:96px}
+#norm-q::placeholder{color:#7A7A7A}
+#norm-q::-webkit-search-cancel-button{filter:grayscale(1) brightness(2);cursor:pointer}
+#norm-q:focus{outline:2px solid #FFFFFF;outline-offset:2px}
+.nres{transition:border-color .2s,background .2s}
+.nres:hover{border-color:#4A4A4A!important;background:#1A1A1A!important}
+.zoomable{cursor:zoom-in}
+.zoomable img{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.zoomable:hover img{transform:scale(1.03)}
+.lb-nav:hover,.lb-x:hover{background:#262626!important}
 .tw-status[data-live="1"]{background:#E5484D!important;color:#FFFFFF!important}
 .tw-status[data-live="0"]{background:#222222!important;color:#959595!important}
 #streamers [data-twitch] iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -73,6 +89,11 @@ a{color:#FFFFFF}a:hover{color:#CCCCCC}
 <h2 style="margin: 0; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: clamp(64px, 11vw, 176px); line-height: 0.88; text-transform: uppercase; color: #FFFFFF; text-shadow: 0 10px 50px rgba(0,0,0,0.7)"><span style="display: inline-block; overflow: hidden; vertical-align: top; padding: 0.06em 0; margin: -0.06em 0"><span class="in-word" style="display: inline-block">Willow</span></span><br><span style="display: inline-block; overflow: hidden; vertical-align: top; padding: 0.06em 0; margin: -0.06em 0"><span class="in-word" style="display: inline-block"><span style="color: transparent; -webkit-text-stroke: 3px #FFFFFF">Community</span></span></span></h2>
 <p class="in-sub" style="margin: 0; font-size: 15px; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; color: #EDEDED; text-shadow: 0 2px 20px rgba(0,0,0,0.9)">Bienvenido a la ciudad</p>
 </div>
+<sc-if value="{{xmas}}" hint-placeholder-val="{{true}}">
+<div class="snow" aria-hidden="true">
+<sc-for list="{{flakes}}" as="f" hint-placeholder-count="0"><span class="flake" style="left: {{f.left}}%; width: {{f.size}}px; height: {{f.size}}px; opacity: {{f.op}}; animation-name: {{f.anim}}; animation-duration: {{f.dur}}s; animation-delay: -{{f.delay}}s"></span></sc-for>
+</div>
+</sc-if>
 <a href="#inicio" class="in-hint" style="position: absolute; left: 50%; bottom: 32px; margin-left: -90px; width: 180px; display: flex; flex-direction: column; align-items: center; gap: 8px; color: #C8C8C8; text-decoration: none; font-size: 12px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; padding: 8px 0">
 <span>Desliza para entrar</span>
 <svg class="in-chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
@@ -101,6 +122,11 @@ a{color:#FFFFFF}a:hover{color:#CCCCCC}
 
 <!-- HERO -->
 <section id="inicio" style="position: relative; overflow: hidden; border-bottom: 1px solid #222222; min-height: min(88vh, 860px); display: flex; align-items: center">
+<sc-if value="{{xmas}}" hint-placeholder-val="{{true}}">
+<div class="snow" aria-hidden="true">
+<sc-for list="{{flakes}}" as="f" hint-placeholder-count="0"><span class="flake" style="left: {{f.left}}%; width: {{f.size}}px; height: {{f.size}}px; opacity: {{f.op}}; animation-name: {{f.anim}}; animation-duration: {{f.dur}}s; animation-delay: -{{f.delay}}s"></span></sc-for>
+</div>
+</sc-if>
 <div aria-hidden="true" style="position: absolute; inset: 0; background-image: linear-gradient(#1A1A1A 1px, transparent 1px), linear-gradient(90deg, #1A1A1A 1px, transparent 1px); background-size: 64px 64px; -webkit-mask-image: radial-gradient(ellipse at 60% 40%, #000 20%, transparent 70%); mask-image: radial-gradient(ellipse at 60% 40%, #000 20%, transparent 70%)"></div>
 <div aria-hidden="true" class="gs-glow" style="position: absolute; width: 640px; height: 640px; right: -120px; top: -160px; border-radius: 50%; background: radial-gradient(circle, #FFFFFF 0%, transparent 62%); opacity: 0.14; filter: blur(30px)"></div>
 <svg aria-hidden="true" class="gs-leaf" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.2" style="position: absolute; left: 6%; top: 18%; opacity: 0.35"><path d="M12 2C6 8 6 16 12 22C18 16 18 8 12 2Z"></path><path d="M12 5v15"></path></svg>
@@ -111,6 +137,13 @@ a{color:#FFFFFF}a:hover{color:#CCCCCC}
 
 <div style="position: relative; z-index: 1; width: 100%; max-width: 1240px; margin: 0 auto; padding: 96px 24px; box-sizing: border-box; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 64px; align-items: center">
 <div style="display: flex; flex-direction: column; gap: 28px">
+<sc-if value="{{xmas}}" hint-placeholder-val="{{true}}">
+<a href="https://discord.gg/pdurk6peBH" target="_blank" rel="noopener" class="gs-hero-fade" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px; border-radius: 12px; background: rgba(255,255,255,0.06); border: 1px solid #3A3A3A; color: #EDEDED; text-decoration: none; font-size: 14px; font-weight: 600">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M4.9 7l14.2 10M4.9 17L19.1 7M9.5 3.5L12 6l2.5-2.5M9.5 20.5L12 18l2.5 2.5M3 9.8l3.4.9-.9 3.4M21 14.2l-3.4-.9.9-3.4M3 14.2l3.4-.9-.9-3.4M21 9.8l-3.4.9.9 3.4"></path></svg>
+<span>¡Felices fiestas! Sigue los eventos de Navidad en nuestro Discord</span>
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+</a>
+</sc-if>
 <p class="gs-hero-fade" style="margin: 0; display: inline-flex; align-self: flex-start; align-items: center; gap: 12px; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #ABABAB; border: 1px solid #2E2E2E; background: rgba(20,20,20,0.6); padding: 8px 16px; border-radius: 999px">
 <span style="position: relative; width: 8px; height: 8px; display: inline-block"><span class="gs-pulse" style="position: absolute; inset: 0; border-radius: 50%; background: #FFFFFF"></span><span style="position: absolute; inset: 0; border-radius: 50%; background: #FFFFFF"></span></span>Servidor de roleplay · GTA V</p>
 <h1 style="margin: 0; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: clamp(60px, 8.4vw, 120px); line-height: 0.9; text-transform: uppercase; letter-spacing: 0.005em"><span style="display: inline-block; overflow: hidden; vertical-align: top; padding: 0.06em 0; margin: -0.06em 0"><span class="gs-hero-word" style="display: inline-block">Tu</span></span> <span style="display: inline-block; overflow: hidden; vertical-align: top; padding: 0.06em 0; margin: -0.06em 0"><span class="gs-hero-word" style="display: inline-block">historia</span></span> <span style="display: inline-block; overflow: hidden; vertical-align: top; padding: 0.06em 0; margin: -0.06em 0"><span class="gs-hero-word" style="display: inline-block">empieza</span></span> <span style="display: inline-block; overflow: hidden; vertical-align: top; padding: 0.06em 0; margin: -0.06em 0"><span class="gs-hero-word" style="display: inline-block">en</span></span> <span style="display: inline-block; overflow: hidden; vertical-align: top; padding: 0.06em 0; margin: -0.06em 0"><span class="gs-hero-word" style="display: inline-block; color: transparent; -webkit-text-stroke: 2px #FFFFFF">Willow</span></span></h1>
@@ -309,7 +342,36 @@ a{color:#FFFFFF}a:hover{color:#CCCCCC}
 <div class="gs-reveal" style="display: flex; flex-wrap: wrap; gap: 12px">
 <a href="https://discord.gg/pdurk6peBH" target="_blank" rel="noopener" class="gs-magnet" style="display: inline-flex; align-items: center; gap: 10px; background: #FFFFFF; color: #0A0A0A; text-decoration: none; font-weight: 700; font-size: 17px; padding: 17px 28px; border-radius: 999px">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>Entrar al Discord</a>
+<a href="#guia" class="gs-magnet" style="display: inline-flex; align-items: center; color: #EDEDED; text-decoration: none; font-weight: 600; font-size: 17px; padding: 17px 28px; border-radius: 999px; border: 1px solid #34453A">Guía para nuevos</a>
 <a href="#normas" class="gs-magnet" style="display: inline-flex; align-items: center; color: #EDEDED; text-decoration: none; font-weight: 600; font-size: 17px; padding: 17px 28px; border-radius: 999px; border: 1px solid #3A3A3A">Ver normas</a>
+</div>
+<div id="guia" style="display: flex; flex-direction: column; gap: 28px; padding-top: 40px; border-top: 1px solid #262626; scroll-margin-top: 96px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
+<p class="gs-reveal" style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #FFFFFF">Guía para nuevos</p>
+<h3 class="gs-title" style="margin: 0; font-family: 'Big Shoulders Display', sans-serif; font-weight: 800; font-size: clamp(36px, 4.4vw, 56px); line-height: 1; text-transform: uppercase">De cero a la ciudad</h3>
+<p class="gs-reveal" style="margin: 0; font-size: 17px; color: #BDBDBD">Todo lo que necesitas para tu primera vez en Willow, paso a paso.</p>
+</div>
+<div data-region="guide" class="gs-reveal" style="display: flex; flex-direction: column; gap: 20px">
+<div role="group" aria-label="Pasos de la guía" style="display: flex; flex-wrap: wrap; gap: 10px">
+<sc-for list="{{guideTabs}}" as="t" hint-placeholder-count="5">
+<button type="button" onClick="{{t.pick}}" aria-pressed="{{t.pressed}}" style="min-height: 44px; padding: 10px 20px; border-radius: 999px; border: 1px solid {{t.border}}; background: {{t.bg}}; color: {{t.fg}}; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">{{t.label}}</button>
+</sc-for>
+</div>
+<div style="background: #151515; border: 1px solid #262626; border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 18px">
+<h4 style="margin: 0; font-family: 'Big Shoulders Display', sans-serif; font-weight: 800; font-size: 32px; text-transform: uppercase">{{guide.title}}</h4>
+<sc-for list="{{guide.steps}}" as="st" hint-placeholder-count="3">
+<div style="display: flex; gap: 18px; align-items: flex-start; padding: 16px 0; border-top: 1px solid #222222">
+<span style="flex-shrink: 0; min-width: 52px; height: 44px; padding: 0 10px; box-sizing: border-box; border-radius: 10px; background: #FFFFFF; color: #0A0A0A; display: flex; align-items: center; justify-content: center; font-family: 'Big Shoulders Display', sans-serif; font-weight: 800; font-size: 20px">{{st.badge}}</span>
+<div style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
+<p style="margin: 0; font-size: 18px; font-weight: 700">{{st.t}}</p>
+<p style="margin: 0; color: #ABABAB">{{st.d}}</p>
+<sc-if value="{{st.hasCode}}" hint-placeholder-val="{{false}}"><code style="align-self: flex-start; padding: 8px 12px; border-radius: 8px; background: #0A0A0A; border: 1px solid #2E2E2E; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; color: #FFFFFF; word-break: break-word">{{st.code}}</code></sc-if>
+</div>
+</div>
+</sc-for>
+<sc-if value="{{guide.hasNote}}" hint-placeholder-val="{{false}}"><p style="margin: 0; padding: 14px 16px; border-radius: 12px; background: #1E1E1E; color: #C8C8C8; font-size: 15px">{{guide.note}}</p></sc-if>
+</div>
+</div>
 </div>
 </div>
 </section>
@@ -320,6 +382,24 @@ a{color:#FFFFFF}a:hover{color:#CCCCCC}
 <p class="gs-reveal" style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #FFFFFF">Normativas</p>
 <h2 class="gs-title" style="margin: 0; font-family: 'Big Shoulders Display', sans-serif; font-weight: 800; font-size: clamp(44px, 5.4vw, 72px); line-height: 0.98; text-transform: uppercase">Las reglas de la ciudad</h2>
 <p class="gs-reveal" style="margin: 0; font-size: 18px; color: #BDBDBD">Elige una sección para consultar su normativa. Cada facción tiene la suya.</p>
+</div>
+<div class="gs-reveal" style="position: relative; max-width: 620px">
+<label for="norm-q" class="vh">Buscar en las normativas</label>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#959595" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; left: 20px; top: 16px; pointer-events: none"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3"></path></svg>
+<input id="norm-q" type="search" autocomplete="off" placeholder="Busca en todas las normativas: CK, atraco, PIT…" value="{{normQuery}}" onChange="{{onSearch}}" style="width: 100%; box-sizing: border-box; min-height: 52px; padding: 0 20px 0 52px; border-radius: 999px; border: 1px solid #3A3A3A; background: #151515; color: #EDEDED; font: inherit; font-size: 16px">
+</div>
+<div data-region="nsearch" style="display: contents">
+<sc-if value="{{hasQuery}}" hint-placeholder-val="{{false}}">
+<div role="region" aria-label="Resultados de búsqueda" style="background: #121212; border: 1px solid #262626; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 10px">
+<p aria-live="polite" style="margin: 0 0 4px; color: #959595; font-size: 14px">{{searchSummary}}</p>
+<sc-for list="{{results}}" as="r" hint-placeholder-count="3">
+<button type="button" class="nres" onClick="{{r.pick}}" style="width: 100%; text-align: left; padding: 14px 16px; border-radius: 12px; border: 1px solid #262626; background: #151515; color: #EDEDED; font: inherit; cursor: pointer; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #959595">{{r.book}} · Cap. {{r.num}} · {{r.chap}}</span>
+<span style="font-size: 15px; color: #C8C8C8">{{r.pre}}<mark style="background: #FFFFFF; color: #0A0A0A; padding: 0 2px; border-radius: 3px">{{r.hit}}</mark>{{r.post}}</span>
+</button>
+</sc-for>
+</div>
+</sc-if>
 </div>
 <div data-region="norm" style="display: contents">
 <div role="group" aria-label="Normativas por facción" class="gs-reveal" style="display: flex; flex-wrap: wrap; gap: 10px">
@@ -393,10 +473,11 @@ a{color:#FFFFFF}a:hover{color:#CCCCCC}
 <h2 class="gs-title" style="margin: 0; font-family: 'Big Shoulders Display', sans-serif; font-weight: 800; font-size: clamp(44px, 5.4vw, 72px); line-height: 0.98; text-transform: uppercase">Momentos en Willow</h2>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 16px">
-<img src="assets/img/policia.webp" alt="Unidad SRU de la policía de Willow" class="gs-shot" style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 16px; border: 1px solid #262626">
-<img src="assets/img/medicos.webp" alt="Equipo médico de Willow" class="gs-shot" style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 16px; border: 1px solid #262626">
-<img src="assets/img/mecanico.webp" alt="Mecánico en el taller" class="gs-shot" style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 16px; border: 1px solid #262626">
-<img src="assets/img/bandas.webp" alt="Banda reunida en la ciudad" class="gs-shot" style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 16px; border: 1px solid #262626">
+<sc-for list="{{gallery}}" as="g" hint-placeholder-count="4">
+<button type="button" class="zoomable" onClick="{{g.open}}" aria-label="Ampliar foto: {{g.alt}}" style="display: block; padding: 0; border: 1px solid #262626; border-radius: 16px; overflow: hidden; background: #111111">
+<img src="{{g.src}}" alt="{{g.alt}}" class="gs-shot" style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover">
+</button>
+</sc-for>
 </div>
 </div>
 </section>
@@ -542,6 +623,8 @@ a{color:#FFFFFF}a:hover{color:#CCCCCC}
 <article class="gs-tilt" style="background: #151515; border: 1px solid #262626; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column">
 <div style="position: relative; overflow: hidden">
 <img src="{{it.img}}" alt="{{it.alt}}" class="gs-zoom-c" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; filter: {{it.filter}}; opacity: {{it.imgOpacity}}">
+<button type="button" class="zoomable" onClick="{{it.zoom}}" aria-label="Ampliar fotos de {{it.name}}" style="position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: none; background: transparent"></button>
+<span aria-hidden="true" style="position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; border-radius: 50%; background: rgba(10,10,10,0.75); display: flex; align-items: center; justify-content: center; pointer-events: none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg></span>
 <span style="position: absolute; top: 14px; left: 14px; display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; background: {{it.badgeBg}}; color: {{it.badgeFg}}; font-size: 13px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; border: 1px solid {{it.badgeBorder}}"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: {{it.dot}}"></span>{{it.status}}</span>
 <sc-if value="{{it.hasThumbs}}" hint-placeholder-val="{{false}}">
 <div style="position: absolute; left: 0; right: 0; bottom: 6px; display: flex; justify-content: center; gap: 2px">
@@ -650,6 +733,23 @@ a{color:#FFFFFF}a:hover{color:#CCCCCC}
 </div>
 </footer>
 
+<div data-region="lb" style="display: contents">
+<sc-if value="{{lbOpen}}" hint-placeholder-val="{{false}}">
+<div class="lb-dialog" role="dialog" aria-modal="true" aria-label="Visor de fotos" tabIndex="-1" onKeyDown="{{lbKey}}" style="position: fixed; inset: 0; z-index: 200; background: rgba(5,5,5,0.95); display: flex; align-items: center; justify-content: center; padding: 80px 24px 40px; box-sizing: border-box; outline: none">
+<button type="button" onClick="{{lbClose}}" aria-label="Cerrar visor" style="position: absolute; inset: 0; width: 100%; height: 100%; border: none; background: transparent; cursor: zoom-out"></button>
+<figure style="position: relative; margin: 0; display: flex; flex-direction: column; align-items: center; gap: 14px; max-width: 100%; pointer-events: none">
+<img src="{{lbImg.src}}" alt="{{lbImg.alt}}" style="display: block; max-width: min(1400px, 100%); max-height: calc(100vh - 190px); object-fit: contain; border-radius: 12px; box-shadow: 0 30px 80px rgba(0,0,0,0.6)">
+<figcaption style="color: #C8C8C8; font-size: 15px; text-align: center">{{lbImg.alt}}<span style="color: #7A7A7A; margin-left: 10px">{{lbCounter}}</span></figcaption>
+</figure>
+<button type="button" class="lb-x" onClick="{{lbClose}}" aria-label="Cerrar" style="position: absolute; top: 20px; right: 20px; width: 48px; height: 48px; border-radius: 50%; border: 1px solid #3A3A3A; background: #151515; color: #FFFFFF; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+<sc-if value="{{lbMulti}}" hint-placeholder-val="{{false}}">
+<button type="button" class="lb-nav" onClick="{{lbPrev}}" aria-label="Foto anterior" style="position: absolute; left: 16px; top: 50%; margin-top: -26px; width: 52px; height: 52px; border-radius: 50%; border: 1px solid #3A3A3A; background: #151515; color: #FFFFFF; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
+<button type="button" class="lb-nav" onClick="{{lbNext}}" aria-label="Foto siguiente" style="position: absolute; right: 16px; top: 50%; margin-top: -26px; width: 52px; height: 52px; border-radius: 50%; border: 1px solid #3A3A3A; background: #151515; color: #FFFFFF; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+</sc-if>
+</div>
+</sc-if>
+</div>
+
 </div>
 </template>
 <script src="assets/js/gsap.min.js"></script>
@@ -660,7 +760,7 @@ a{color:#FFFFFF}a:hover{color:#CCCCCC}
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { open: 0, copied: false, normTab: 'general', chap: 0, donCat: 'talleres', donImg: {} };
+    this.state = { open: 0, copied: false, normTab: 'general', chap: 0, donCat: 'talleres', donImg: {}, normQuery: '', lb: null, guideTab: 0 };
     this._listeners = [];
     this._splits = [];
     this._dead = false;
@@ -851,6 +951,14 @@ class Component extends DCLogic {
   componentDidUpdate(prevProps, prevState) {
     var gsap = window.gsap, ST = window.ScrollTrigger;
     var root = document.getElementById('willow-root');
+    if (root) {
+      var lbOpen = !!this.state.lb;
+      document.body.style.overflow = lbOpen ? 'hidden' : '';
+      if (lbOpen) { var dlg = root.querySelector('.lb-dialog'); if (dlg && !dlg.contains(document.activeElement)) dlg.focus(); }
+      if (this._scrollBook) { this._scrollBook = false; var bkEl = root.querySelector('.bk'); if (bkEl) bkEl.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      if (this.state.normQuery === '') { var qi = document.getElementById('norm-q'); if (qi && qi.value) qi.value = ''; }
+      if (prevState && (prevState.lb !== this.state.lb || prevState.normQuery !== this.state.normQuery || prevState.guideTab !== this.state.guideTab) && prevState.chap === this.state.chap && prevState.normTab === this.state.normTab) { if (ST) ST.refresh(); return; }
+    }
     if (prevState && root && (prevState.chap !== this.state.chap)) {
       var body = root.querySelector('.bk-body');
       if (body) body.scrollTop = 0;
@@ -1797,6 +1905,91 @@ class Component extends DCLogic {
         pick: function () { if (!on) self.setState({ donCat: id }); }
       };
     });
+    // ---- Visor de fotos
+    var openLb = function (imgs, idx) { self.setState({ lb: { imgs: imgs, idx: idx } }); };
+    var lbS = this.state.lb;
+    var lbN = lbS ? lbS.imgs.length : 0;
+    var lbImg = lbS ? lbS.imgs[lbS.idx] : { src: '', alt: '' };
+    var lbGo = function (d) { var st = self.state.lb; if (!st) return; self.setState({ lb: { imgs: st.imgs, idx: (st.idx + d + st.imgs.length) % st.imgs.length } }); };
+    var GAL = [
+      { src: 'assets/img/policia.webp', alt: 'Unidad SRU de la policía de Willow' },
+      { src: 'assets/img/medicos.webp', alt: 'Equipo médico de Willow' },
+      { src: 'assets/img/mecanico.webp', alt: 'Mecánico en el taller' },
+      { src: 'assets/img/bandas.webp', alt: 'Banda reunida en la ciudad' }
+    ];
+    var gallery = GAL.map(function (g, i) { return { src: g.src, alt: g.alt, open: function () { openLb(GAL, i); } }; });
+
+    // ---- Buscador de normativas
+    var nrm = function (t) { return Array.from(String(t)).map(function (c) { var n = c.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); return n.length === 1 ? n : c.toLowerCase(); }).join(''); };
+    var q = (this.state.normQuery || '').trim();
+    var results = [];
+    var totalHits = 0;
+    if (q.length >= 2) {
+      var nq = nrm(q);
+      var order = ['general', 'lspd', 'bandas', 'negocios', 'crews', 'ems'];
+      order.forEach(function (bid) {
+        var bk = BOOKS[bid]; if (!bk) return;
+        bk.chapters.forEach(function (ch, ci2) {
+          var segs = [ch.title];
+          ch.blocks.forEach(function (b) {
+            if (b.text) segs.push(b.text);
+            (b.items || []).forEach(function (it) { segs.push(typeof it === 'string' ? it : (it.k + ': ' + it.v)); });
+          });
+          var first = null, hits = 0;
+          segs.forEach(function (sg) { var pos = nrm(sg).indexOf(nq); if (pos >= 0) { hits++; if (!first) first = { sg: sg, pos: pos }; } });
+          if (!first) return;
+          totalHits += hits;
+          var sg = first.sg, pos = first.pos, L = q.length;
+          var a = Math.max(0, pos - 70), z = Math.min(sg.length, pos + L + 90);
+          results.push({ book: ({ general: 'General', lspd: 'Policía (SAPD)', bandas: 'Bandas', negocios: 'Negocios', crews: 'Crews', ems: 'Servicios médicos' })[bid], num: (ci2 < 9 ? '0' : '') + (ci2 + 1), chap: ch.title,
+            pre: (a > 0 ? '…' : '') + sg.slice(a, pos), hit: sg.slice(pos, pos + L), post: sg.slice(pos + L, z) + (z < sg.length ? '…' : ''),
+            pick: function () { self._scrollBook = true; self.setState({ normTab: bid, chap: ci2, normQuery: '' }); } });
+        });
+      });
+    }
+    var shownResults = results.slice(0, 12);
+    var searchSummary = q.length < 2 ? '' : (results.length === 0 ? 'No hay resultados para «' + q + '». Prueba con otra palabra.' : (results.length === 1 ? '1 capítulo' : results.length + ' capítulos') + ' con «' + q + '»' + (results.length > 12 ? ' (se muestran los 12 primeros)' : '') + '. Pulsa uno para abrirlo.');
+
+    // ---- Guía para nuevos
+    var GUIDE = [
+      { label: '1. Instalar', title: 'Instala el juego', steps: [
+        { badge: '01', t: 'Ten GTA V original para PC', d: 'Necesitas el juego comprado en Steam, Epic Games o el Rockstar Games Launcher.' },
+        { badge: '02', t: 'Descarga FiveM', d: 'Entra en fivem.net, descarga el instalador y ejecútalo. Es gratis.' },
+        { badge: '03', t: 'Primer arranque', d: 'Abre FiveM y deja que termine de descargar sus archivos. La primera vez tarda unos minutos.' }
+      ] },
+      { label: '2. Whitelist', title: 'Consigue tu whitelist', steps: [
+        { badge: '01', t: 'Únete a nuestro Discord', d: 'Es el centro de la comunidad: anuncios, soporte, solicitudes y eventos.', code: 'discord.gg/pdurk6peBH' },
+        { badge: '02', t: 'Lee las normativas', d: 'Son obligatorias. Empieza por la normativa general y después la de la facción que te interese.' },
+        { badge: '03', t: 'Pide la whitelist en el Discord', d: 'Sigue los pasos del canal de whitelist. Necesitas tener 16 años o más y un micrófono que funcione bien.' }
+      ] },
+      { label: '3. Conectarte', title: 'Entra al servidor', steps: [
+        { badge: '01', t: 'Abre la consola con F8', d: 'Con FiveM abierto, pulsa F8 y escribe este comando:', code: 'connect cfx.re/join/9vqaoe' },
+        { badge: '02', t: 'O desde el navegador', d: 'También puedes abrir este enlace y FiveM se conectará solo:', code: 'cfx.re/join/9vqaoe' },
+        { badge: '03', t: 'Ten paciencia la primera vez', d: 'Al entrar por primera vez se descargan los recursos del servidor. Las siguientes veces será mucho más rápido.' }
+      ] },
+      { label: '4. Teclas', title: 'Teclas básicas', note: 'El resto de teclas y atajos del servidor los tienes en nuestro Discord.', steps: [
+        { badge: 'F8', t: 'Consola', d: 'Para conectarte al servidor con el comando connect.' },
+        { badge: 'T', t: 'Chat', d: 'Para escribir comandos como /me o /do.' },
+        { badge: 'F6', t: 'Menú de interacción', d: 'Mostrar el DNI, cachear, etc. Úsalo siempre con rol previo: usarlo sin rolear está sancionado.' },
+        { badge: 'E', t: 'Interactuar', d: 'Para interactuar con el entorno. Tras un PK, solo puedes pulsarla cuando acabe el tiempo de desangre.' }
+      ] },
+      { label: '5. Comandos de rol', title: 'Comandos de rol', steps: [
+        { badge: '/me', t: 'Acciones', d: 'Muestra una acción de tu personaje que no se puede animar.', code: '/me saca la cartera y le enseña el DNI' },
+        { badge: '/do', t: 'Entorno y estado', d: 'Describe lo que rodea a tu personaje o cómo está.', code: '/do Se vería una cicatriz en la ceja izquierda' },
+        { badge: '/911', t: 'Avisar a la policía', d: 'Al cometer un delito en una zona concurrida hay que avisar con /911 o /entorno de lo que verían los testigos.' },
+        { badge: '/ooc', t: 'Chat fuera de rol', d: 'Solo para dudas de comandos y teclas o para preguntar si hay policía disponible.' },
+        { badge: '/report', t: 'Avisar al staff', d: 'Usa /report o /calladmin explicando el problema con detalle. Primero termina el rol.' }
+      ] }
+    ];
+    var gi = Math.max(0, Math.min(this.state.guideTab || 0, GUIDE.length - 1));
+    var guideTabs = GUIDE.map(function (g, i) { var on = i === gi; return { label: g.label, pressed: on ? 'true' : 'false', bg: on ? accent : 'transparent', fg: on ? '#0A0A0A' : '#EDEDED', border: on ? accent : '#3A3A3A', pick: function () { if (!on) self.setState({ guideTab: i }); } }; });
+    var guide = { title: GUIDE[gi].title, hasNote: !!GUIDE[gi].note, note: GUIDE[gi].note || '', steps: GUIDE[gi].steps.map(function (st) { return { badge: st.badge, t: st.t, d: st.d, hasCode: !!st.code, code: st.code || '' }; }) };
+
+    // ---- Modo Navidad
+    var xmas = this.props.navidad ?? true;
+    var flakes = [];
+    if (xmas) for (var fi = 0; fi < 56; fi++) flakes.push({ left: ((fi * 37) % 100) + ((fi * 13) % 10) / 10, size: 2 + (fi * 7) % 5, op: (0.35 + ((fi * 11) % 6) / 10).toFixed(2), anim: fi % 2 ? 'wfallL' : 'wfallR', dur: 9 + (fi * 17) % 12, delay: (fi * 29) % 21 });
+
     var donItems = DON[dc].items.map(function (x, i) {
       var ok = !!x.available;
       var key = dc + ':' + i;
@@ -1808,11 +2001,18 @@ class Component extends DCLogic {
       });
       return { name: x.name, desc: x.desc, img: imgs[cur], alt: x.name + (imgs.length > 1 ? ' (foto ' + (cur + 1) + ' de ' + imgs.length + ')' : ''), available: ok, sold: !ok,
         hasThumbs: imgs.length > 1, thumbs: thumbs,
+        zoom: function () { openLb(imgs.map(function (src, j) { return { src: src, alt: x.name + (imgs.length > 1 ? ' · foto ' + (j + 1) : '') }; }), cur); },
         status: ok ? 'Disponible' : 'No disponible',
         badgeBg: ok ? '#FFFFFF' : 'rgba(10,10,10,0.85)', badgeFg: ok ? '#0A0A0A' : '#C8C8C8', badgeBorder: ok ? '#FFFFFF' : '#3A3A3A', dot: ok ? '#0A0A0A' : '#6A6A6A',
         filter: ok ? 'none' : 'grayscale(1)', imgOpacity: ok ? 1 : 0.45 };
     });
     return { accent: accent, rules: rules, faqs: faqs, copy: copy, copyLabel: this.state.copied ? '¡Copiado!' : 'Copiar',
+      gallery: gallery, lbOpen: !!lbS, lbImg: lbImg, lbMulti: lbN > 1, lbCounter: lbN > 1 ? (lbS.idx + 1) + ' / ' + lbN : '',
+      lbClose: function () { self.setState({ lb: null }); }, lbPrev: function () { lbGo(-1); }, lbNext: function () { lbGo(1); },
+      lbKey: function (e) { if (e.key === 'Escape') self.setState({ lb: null }); else if (e.key === 'ArrowLeft') lbGo(-1); else if (e.key === 'ArrowRight') lbGo(1); },
+      normQuery: this.state.normQuery, onSearch: function (e) { self.setState({ normQuery: e.target.value }); },
+      hasQuery: q.length >= 2, results: shownResults, searchSummary: searchSummary,
+      guideTabs: guideTabs, guide: guide, xmas: xmas, flakes: flakes,
       cats: cats, donItems: donItems, donHasItems: donItems.length > 0, donEmpty: donItems.length === 0, donCatName: DON[dc].name, donCatLower: DON[dc].name.toLowerCase(),
       normTabs: normTabs, isBook: !!BOOKS[tab], book: { title: BOOK.title, org: BOOK.org }, isSoon: !!soonNames[tab], soonName: soonNames[tab] || '',
       chapters: chapters, chap: chap, chapTotal: pad(CH.length), isFirst: ci === 0, isLast: ci === CH.length - 1,

@@ -48,7 +48,8 @@
       var m = val.match(EXACT);
       if (name.slice(0, 2) === 'on' && m) {
         var fn = get(scope, m[1]);
-        if (typeof fn === 'function') el.addEventListener(name.slice(2).toLowerCase(), fn);
+        var evn = name.slice(2).toLowerCase(); if (evn === 'change' && (n.localName === 'input' || n.localName === 'textarea')) evn = 'input';
+        if (typeof fn === 'function') el.addEventListener(evn, fn);
         continue;
       }
       if (m) {
